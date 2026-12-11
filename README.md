@@ -7,12 +7,13 @@
 让小米系统交给小米浏览器的网页，改由你选择的浏览器打开。
 界面跟随系统自动切换浅色与深色模式。
 
-[下载 APK](https://github.com/XiaoLeXLDW/fuck-mi-aicr-default-browser/releases/tag/v0.3.5) ·
+[下载正式版 APK](https://github.com/XiaoLeXLDW/fuck-mi-aicr-default-browser/releases/latest) ·
 [问题反馈](https://github.com/XiaoLeXLDW/fuck-mi-aicr-default-browser/issues) ·
 [自动构建](https://github.com/XiaoLeXLDW/fuck-mi-aicr-default-browser/actions/workflows/android.yml)
 
-**当前版本：v0.3.5 正式版。** 面向 Xiaomi / HyperOS 的 Android 工具。
-已在小米 17 Ultra 及徕卡版上收到实机测试成功反馈，具体环境见[实测记录](#实测记录)。
+**当前源码为 v0.3.6（versionCode 13），GitHub 正式版为 v0.3.5。**
+v0.3.6 启用 V2 家族图标，修复服务重连和停用时的异常。
+本工具面向 Xiaomi / HyperOS，小米 17 Ultra 及徕卡版的历史反馈见[实测记录](#实测记录)。
 最低安装版本为 Android 8.0（minSdk 26），不代表所有机型和 ROM 都能接管。
 
 应用通过 **Shizuku 或 Stellar** 提供的特权服务观察网页启动请求，支持 ADB 启动权限服务，
@@ -25,11 +26,11 @@
 | 小米 17 Ultra 徕卡版 | OS `4.0.4.0` | 17 | 本次未记录 | 测试通过，目前确实可用（2026-10-20 维护者反馈） |
 | 小米 17 Ultra | `3.0.309.0.WPACNXM.C11` | 未记录 | Stellar | 实机测试成功 |
 
-实测记录对应上述设备与系统环境；未单独记录的权限后端、重启恢复及其他专项场景不视为已验证。
+以上为 v0.3.6 之前的实测记录。v0.3.6 的接管、重启恢复及停服行为待真机复测。
 
 ## 开始使用
 
-1. 从 [GitHub Release](https://github.com/XiaoLeXLDW/fuck-mi-aicr-default-browser/releases/tag/v0.3.5) 下载已签名 universal APK 与同名 `.sha256`，核对 APK 的 SHA-256 与校验文件一致后安装；安装一个可通用处理 HTTP 与 HTTPS 的目标浏览器。
+1. 从 [GitHub Release](https://github.com/XiaoLeXLDW/fuck-mi-aicr-default-browser/releases/latest) 下载已签名 universal APK 与同名 `.sha256`，核对 APK 的 SHA-256 与校验文件一致后安装；安装一个可通用处理 HTTP 与 HTTPS 的目标浏览器。
 2. 安装并启动 [Shizuku](https://shizuku.rikka.app/zh-hans/download/) 或 [Stellar](https://github.com/roro2239/Stellar/releases)。回到本应用选择后端；“Stellar（原生 API）”指 Stellar，自动模式优先 Stellar。[启动与授权说明](docs/FAQ.md#权限服务怎么启动和授权)。
 3. 选择目标浏览器，保持“观察模式”，点“开启接管”并完成所选管理器授权；从真实超级岛/超级小爱入口触发公开测试网址。
 4. 确认最近事件出现“观察到可接管网址”后，关闭观察模式，**再次点“开启接管”**使设置生效；重复触发并检查目标浏览器实际显示页面。
@@ -46,7 +47,7 @@
 - 最近事件通常仅展示域名，但完整网址会短暂进入内存和启动参数，系统或浏览器可能记录它；应用没有遥测或上传功能，具体留存与诊断边界见[隐私说明](docs/PRIVACY.md)。
 
 当前 APK 沿用历史测试证书。覆盖安装要求包名与签名兼容；换正式证书前需处理升级关系。
-更新说明与安装包见 [GitHub Release](https://github.com/XiaoLeXLDW/fuck-mi-aicr-default-browser/releases/tag/v0.3.5)，校验值在同名 `.sha256` 附件中；文件校验不能代替手机验收。
+更新说明与安装包见 [GitHub Release](https://github.com/XiaoLeXLDW/fuck-mi-aicr-default-browser/releases/latest)，校验值在同名 `.sha256` 附件中；文件校验不能代替手机验收。
 
 ## 从源码构建
 

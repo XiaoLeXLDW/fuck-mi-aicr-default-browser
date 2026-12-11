@@ -1,0 +1,71 @@
+{
+  "canvas_px": 432,
+  "canvas_dp": 108,
+  "safe_radius_px": 132,
+  "visible_rect_px": [
+    72,
+    72,
+    360,
+    360
+  ],
+  "background": {
+    "top_rgb": [
+      44,
+      54,
+      63
+    ],
+    "bottom_rgb": [
+      9,
+      14,
+      18
+    ]
+  },
+  "main": {
+    "source": "launcher-foreground-source.png",
+    "editable_svg": "main.svg",
+    "source_crop": [
+      48,
+      169,
+      1963,
+      1849
+    ],
+    "nominal_px": 185.5,
+    "origin_px": [
+      112,
+      121
+    ]
+  },
+  "badge": {
+    "source": "personal-mascot-logo-1024.png",
+    "source_crop": [
+      55,
+      21,
+      970,
+      1003
+    ],
+    "nominal_px": 72,
+    "origin_px": [
+      233,
+      231
+    ],
+    "alpha128_bbox": [
+      241,
+      239,
+      313,
+      318
+    ],
+    "separator": {
+      "color_rgb": [
+        11,
+        19,
+        27
+      ],
+      "blur_px": 0.72,
+      "opacity": 0.7,
+      "offset_px": [
+        0,
+        1
+      ]
+    }
+  }
+}

@@ -1,9 +1,10 @@
 # 更新记录
 
-[当前版本与下载](https://github.com/XiaoLeXLDW/fuck-mi-aicr-default-browser/releases/tag/v0.3.5)。发布正文只维护 GitHub Release，这里保留简要历史。
+[正式版下载](https://github.com/XiaoLeXLDW/fuck-mi-aicr-default-browser/releases/latest)。发布正文只维护 GitHub Release，这里保留简要历史。
 
-## 未发布
+## 0.3.6 · 待发布
 
+- 启用 V2 家族图标，更新桌面、应用首页和 README 展示图，并提供 Android 13 及以上的单色主题图标。
 - 修复 Stellar 旧连接的迟到死亡通知与授权回调干扰新连接。
 - 未验证业务协议的服务只通过来源管理器清理，避免快速停用误发业务调用。
 - 修复停用与状态读取并发时偶发空指针，状态读取仍无需等待停服锁。

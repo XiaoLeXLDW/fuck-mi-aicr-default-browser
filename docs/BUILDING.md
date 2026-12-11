@@ -1,9 +1,9 @@
 # 构建、架构与验收
 
-下列输出名以当前版本 **v0.3.5（code 12 / 协议 200 / 服务代 30006）** 为例。
+下列输出名以当前源码 **v0.3.6（code 13 / 协议 200 / 服务代 30007）** 为例。
 `build.ps1` 从源码读取版本并生成文件名；最终以 `app/build.gradle`、`ServiceIdentity.java` 和
 构建日志为准。修改 APK 文件名不会改变包内版本或签名。当前发布产物与更新说明见
-[GitHub Release](https://github.com/XiaoLeXLDW/fuck-mi-aicr-default-browser/releases/tag/v0.3.5)，校验值见同名 `.sha256` 附件。
+[GitHub Release](https://github.com/XiaoLeXLDW/fuck-mi-aicr-default-browser/releases/latest)，校验值见同名 `.sha256` 附件。
 
 ## 工具版本
 
@@ -29,11 +29,11 @@
 脚本不安装 JDK。若 PowerShell 阻止脚本执行，可在当前终端使用
 `Set-ExecutionPolicy -Scope Process Bypass`，无需更改全局策略。
 
-按上述版本构建会输出 `dist/MiBrowserRedirector-debug-debug-signed-v0.3.5.apk` 和同名 `.sha256`。
+按上述版本构建会输出 `dist/MiBrowserRedirector-debug-debug-signed-v0.3.6.apk` 和同名 `.sha256`。
 新克隆会生成项目内 `.local/debug.keystore`，不同克隆的开发证书可能不同。
 
 ```powershell
-.\scripts\install.ps1 -Apk .\dist\MiBrowserRedirector-debug-debug-signed-v0.3.5.apk
+.\scripts\install.ps1 -Apk .\dist\MiBrowserRedirector-debug-debug-signed-v0.3.6.apk
 ```
 
 安装会操作 ADB 设备；多个设备时追加 `-Serial`。不能覆盖不同签名的现有安装，脚本不会自动卸载。
@@ -44,7 +44,7 @@
 .\scripts\build.ps1 -Variant Release
 ```
 
-无签名配置时输出 `dist/MiBrowserRedirector-release-unsigned-v0.3.5.apk`。这是可检查的构建产物，
+无签名配置时输出 `dist/MiBrowserRedirector-release-unsigned-v0.3.6.apk`。这是可检查的构建产物，
 **不能直接安装或当作已签名发行包**。每次构建脚本只为所选 Variant 执行单测、Lint，另做 UI 结构检查、
 Manifest/包名/版本检查，并按签名类型验证 APK。
 
@@ -86,6 +86,12 @@ bash ./gradlew --no-daemon :app:testReleaseUnitTest :app:lintRelease :app:assemb
 Windows `bootstrap.ps1` / `build.ps1` / ADB 辅助脚本依赖 `.bat` / `.exe` 工具；
 其他平台使用 Wrapper。`verify-ui.ps1` 与 `verify-repository.ps1` 可通过 PowerShell 7 跨平台运行。
 
+## V2 启动图标
+
+母版、布局和单色矢量源位于 [assets/branding](../assets/branding/)。使用 Python 3 和 Pillow 在仓库根目录运行
+`python -B scripts/branding/generate-launcher.py --check`，离线重建并比对 8 份 Android 资源。
+修改母版后去掉 `--check` 即可重新生成。应用首页与 README 共用 `brand_app_icon.png`。
+
 ## 验证与报告位置
 
 Java 测试统一通过 Gradle 运行；Debug / Release 单测均已依赖 `:app:testStellarLifecycle`，
@@ -126,6 +132,7 @@ API、管理器授权界面、真实超级岛链接、视觉效果或停止后�
 
 | 版本 | versionCode | 业务协议 | 服务代 | 状态 |
 | --- | --- | --- | --- | --- |
+| v0.3.6 | 13 | 200 | 30007 | 当前源码，接管与停服待真机复测 |
 | v0.3.5 | 12 | 200 | 30006 | 正式版；小米 17 Ultra / Stellar 实机测试成功 |
 
 应用 ID 为 `dev.codex.mibrowserredirector`；页面的“Stellar（原生 API）”对应 Stellar 原生路径。
@@ -182,7 +189,7 @@ flowchart TD
 | `UserServiceStopper` 与 Binder helper | disable、后端 stop/remove、destroy 补救、Binder 死亡确认 |
 
 业务服务与主 Activity 分处进程。Stellar（页面称“Stellar（原生 API）”）后缀是 `redirector`，
-Shizuku 是 `redirector_shizuku`；v0.3.5 使用协议 `200` / 服务代 `30006`。
+Shizuku 是 `redirector_shizuku`；v0.3.6 使用协议 `200` / 服务代 `30007`。
 页面退出清理本页连接引用，daemon 可继续运行。
 Shizuku SDK 按整个 tag 解绑；`ShizukuTagOwnership` 跟踪本地归属，旧页面仅注销自身回调，
 适配器确认 tag 归属安全时才调用 SDK 解绑，以免破坏新页面会话。
@@ -239,14 +246,14 @@ versionCode、下载入口与功能描述一致。发布提交的 Android checks
 历史变化简记在 [CHANGELOG](../CHANGELOG.md)，历史检查结果不作为当前工作区的验证结果。
 ## 实机验收
 
-**v0.3.5 已正式发布。** 维护者反馈：小米 17 Ultra、系统 `3.0.309.0.WPACNXM.C11`、Stellar 环境下测试成功。
+**v0.3.6 的接管与停服待真机复测。** v0.3.5 在小米 17 Ultra、系统 `3.0.309.0.WPACNXM.C11`、Stellar 环境下测试成功。
 2026-10-20 新增反馈：小米 17 Ultra 徕卡版、OS `4.0.4.0`、Android 17 测试通过，目前确实可用；本次未记录权限后端。
 汇总见[实测记录](../README.md#实测记录)；新增反馈不代表下列每个专项验收项目均已执行。
 以下为进一步回归时使用的检查清单和空白记录模板，分别记录正常停止、故障报告与恢复结果。
 
 ### 测试准备
 
-使用目标 Xiaomi / HyperOS 设备、支持通用 HTTP/HTTPS 的小米浏览器以外的浏览器，以及本次构建的**已签名** v0.3.5 APK。未签名 APK 不能直接安装；覆盖安装要求包名、签名相容且版本允许。不要为解决签名冲突直接卸载现有版本，先确认需要保留的本地配置。
+使用目标 Xiaomi / HyperOS 设备、支持通用 HTTP/HTTPS 的小米浏览器以外的浏览器，以及本次构建的**已签名** v0.3.6 APK。未签名 APK 不能直接安装；覆盖安装要求包名、签名相容且版本允许。不要为解决签名冲突直接卸载现有版本，先确认需要保留的本地配置。
 
 记录以下环境，不公开设备序列号或无线调试地址：
 
@@ -258,7 +265,7 @@ versionCode、下载入口与功能描述一致。发布提交的 Android checks
 | 目标浏览器包名、版本、测试入口 | 待填写 |
 | 测试日期、测试人、对应 commit | 待填写 |
 
-展开“诊断信息”，成功连接的服务标志应包含 `服务版本：v0.3.5（协议 200）`、`服务代：30006` 和 UserService UID/PID。先用公开测试网址，不运行 `am monitor`、Monkey 或其他 Activity Controller 工具。
+展开“诊断信息”，成功连接的服务标志应包含 `服务版本：v0.3.6（协议 200）`、`服务代：30007` 和 UserService UID/PID。先用公开测试网址，不运行 `am monitor`、Monkey 或其他 Activity Controller 工具。
 
 ### 界面与浏览器菜单
 
@@ -279,7 +286,7 @@ versionCode、下载入口与功能描述一致。发布提交的 Android checks
 5. 重新打开应用，确认保持停用；有 ADB 时检查两个 UserService 进程均未重建。
 
 ```text
-停止完成 [v0.3.5]
+停止完成 [v0.3.6]
 第 3/3 步：已确认 UserService Binder 死亡，不会自动重连
 ```
 
