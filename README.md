@@ -11,8 +11,6 @@
 [问题反馈](https://github.com/XiaoLeXLDW/fuck-mi-aicr-default-browser/issues) ·
 [自动构建](https://github.com/XiaoLeXLDW/fuck-mi-aicr-default-browser/actions/workflows/android.yml)
 
-**当前源码为 v0.3.6（versionCode 13），GitHub 正式版为 v0.3.5。**
-v0.3.6 启用 V2 家族图标，修复服务重连和停用时的异常。
 本工具面向 Xiaomi / HyperOS，小米 17 Ultra 及徕卡版的历史反馈见[实测记录](#实测记录)。
 最低安装版本为 Android 8.0（minSdk 26），不代表所有机型和 ROM 都能接管。
 
