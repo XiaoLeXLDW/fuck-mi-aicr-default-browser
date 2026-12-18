@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Leave room for the 48dp icon and 12dp gap in either layout direction. -->
+    <item android:start="60dp" android:height="28dp" android:gravity="fill_horizontal|center_vertical">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/accent_soft" />
+            <corners android:radius="999dp" />
+        </shape>
+    </item>
+</layer-list>

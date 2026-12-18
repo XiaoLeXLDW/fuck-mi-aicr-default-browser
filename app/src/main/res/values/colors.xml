@@ -1,0 +1,15 @@
+<resources>
+    <color name="bg">#F4F8F9</color>
+    <color name="surface">#FFFFFFFF</color>
+    <color name="surface_subtle">#EFF5F6</color>
+    <color name="ink">#172027</color>
+    <color name="muted">#586870</color>
+    <color name="accent">#086F7E</color>
+    <color name="on_accent">#FFFFFF</color>
+    <color name="accent_dark">#055561</color>
+    <color name="accent_pressed">#055866</color>
+    <color name="accent_soft">#E5F5F7</color>
+    <color name="accent_disabled">#97BEC5</color>
+    <color name="line">#DAE6E9</color>
+    <color name="line_strong">#BCCFD4</color>
+</resources>

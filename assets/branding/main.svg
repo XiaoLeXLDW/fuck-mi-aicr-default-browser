@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="2048" height="2048" viewBox="0 0 384 384">
+  <title>岛外打开 · 浏览器外跳</title>
+  <defs>
+    <linearGradient id="frame" x1="38" y1="90" x2="293" y2="312" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#affeef"/><stop offset=".22" stop-color="#45eefd"/><stop offset=".58" stop-color="#12c8e5"/><stop offset="1" stop-color="#0780ae"/>
+    </linearGradient>
+    <linearGradient id="glass" x1=".92" y1=".9" x2=".12" y2=".05" gradientUnits="objectBoundingBox">
+      <stop stop-color="#0a2033"/><stop offset=".46" stop-color="#103750"/><stop offset="1" stop-color="#1b5267"/>
+    </linearGradient>
+    <radialGradient id="sea" cx=".34" cy=".23" r=".96">
+      <stop stop-color="#298eb0"/><stop offset=".62" stop-color="#126184"/><stop offset="1" stop-color="#123d63"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="188" y1="131" x2="292" y2="212" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffdf55"/><stop offset=".37" stop-color="#ffd342"/><stop offset=".78" stop-color="#ffb326"/><stop offset="1" stop-color="#ed8c19"/>
+    </linearGradient>
+    <linearGradient id="arrowDepth" x1=".15" y1=".2" x2=".84" y2=".88">
+      <stop stop-color="#ed9f28"/><stop offset=".59" stop-color="#c5681b"/><stop offset="1" stop-color="#99441b"/>
+    </linearGradient>
+    <path id="case" d="M68 91H281Q304 91 309 113L313 128V283Q313 308 291 314H72Q47 314 43 291L40 126Q39 91 68 91Z"/>
+    <path id="front" d="M68 90H281Q305 90 305 113V279Q305 302 283 302H67Q42 302 42 279V115Q42 90 68 90Z"/>
+    <path id="screen" d="M55 144H292V273Q292 288 277 288H71Q55 288 55 273Z"/>
+    <path id="arrow" d="M164 224Q157 219 162 213L239 128L213 109Q204 103 207 94Q208 89 216 87L325 58Q333 56 337 61Q341 65 340 73L328 177Q327 186 319 188Q314 190 308 184L285 160L205 247Q199 254 192 249Z"/>
+    <clipPath id="clipFront"><use xlink:href="#front"/></clipPath>
+    <clipPath id="clipScreen"><use xlink:href="#screen"/></clipPath>
+    <clipPath id="clipArrow"><use xlink:href="#arrow"/></clipPath>
+    <clipPath id="clipEarth"><circle cx="137" cy="214" r="55"/></clipPath>
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <!-- One die-cut silhouette, including the gold arrow as it breaks the browser frame. -->
+    <g fill="#fcfdff" stroke="#fcfdff" stroke-width="30">
+      <use xlink:href="#case" transform="rotate(-4 174 200)"/>
+      <use xlink:href="#arrow" transform="translate(2 9)"/>
+      <use xlink:href="#arrow"/>
+    </g>
+    <g transform="rotate(-4 174 200)">
+      <use xlink:href="#case" fill="#075478" stroke="#111a25" stroke-width="8"/>
+      <path d="M51 286Q56 302 72 304H281Q296 304 305 294L305 298Q300 309 287 310H73Q60 310 53 301Z" fill="#1394ac"/>
+      <path d="M90 309H147M260 309H278" fill="none" stroke="#60dcea" stroke-width="2.5"/>
+      <use xlink:href="#front" fill="url(#frame)" stroke="#13232d" stroke-width="6.5"/>
+      <g clip-path="url(#clipFront)">
+        <path d="M39 108Q52 93 73 94H294L290 99H72Q55 99 47 112V134H43Z" fill="#b8fff0"/>
+        <path d="M184 92H216L176 138H147Z" fill="#8efbf3" opacity=".53"/>
+        <path d="M225 92H236L197 138H187Z" fill="#9afff8" opacity=".42"/>
+        <path d="M44 132H302V141H44Z" fill="#1196b3"/>
+        <path d="M46 132H304" fill="none" stroke="#a8fff2" stroke-width="2"/>
+        <path d="M55 281Q58 294 74 295H277Q291 295 297 282V289Q291 299 278 300H67Q57 299 52 289Z" fill="#60e5ed"/>
+      </g>
+      <path d="M52 137H298" fill="none" stroke="#163842" stroke-width="5"/>
+      <!-- These controls keep the silhouette legible as a browser even at launcher size. -->
+      <g stroke="#12637b" stroke-width="1.6">
+        <circle cx="67" cy="113" r="6.1" fill="#183c53"/>
+        <circle cx="85" cy="113" r="6.1" fill="#1b5365"/>
+        <circle cx="103" cy="113" r="6.1" fill="#267a86"/>
+      </g>
+      <path d="M65 110L67 109M83 110L85 109M101 110L103 109" fill="none" stroke="#c4ffef" stroke-width="1.8"/>
+      <path d="M137 108H184Q189 108 189 113Q189 118 184 118H137Q131 118 131 113Q131 108 137 108Z" fill="#1287a2" stroke="#11778c" stroke-width="2"/>
+      <path d="M139 110H161" stroke="#86f7ee" stroke-width="2.5"/>
+      <use xlink:href="#screen" fill="url(#glass)" stroke="#142f41" stroke-width="4"/>
+      <g clip-path="url(#clipScreen)">
+        <path d="M53 146H142L59 233H51Z" fill="#69c8cb" opacity=".11"/>
+        <path d="M295 221V290H211Z" fill="#060f22" opacity=".22"/>
+        <path d="M57 283H280Q286 283 289 277" fill="none" stroke="#258ea1" stroke-width="2"/>
+        <g transform="rotate(-10 137 214)">
+          <circle cx="139" cy="218" r="57" fill="#081e35" opacity=".8"/>
+          <circle cx="137" cy="214" r="56" fill="url(#sea)" stroke="#093a53" stroke-width="7"/>
+          <g clip-path="url(#clipEarth)">
+            <path d="M83 191L111 161 149 155 143 168 131 176 132 182 117 188 112 197 100 200 104 210 94 214 82 208Z" fill="#37b2ba" opacity=".70"/>
+            <path d="M118 209L130 210 135 218 150 222 147 229 142 232 139 245 132 254 128 246 123 233 116 224Z" fill="#2aa7b2" opacity=".73"/>
+            <path d="M157 176L172 182 190 190 193 208 185 214 176 207 171 216 162 208 160 195 153 191Z" fill="#329fac" opacity=".72"/>
+            <path d="M89 183Q134 205 185 184M82 213H192M90 242Q136 223 186 244M137 157C100 181 104 245 137 270M137 157C169 182 170 244 137 270" fill="none" stroke="#126383" stroke-width="6"/>
+            <path d="M89 182Q134 203 185 183M82 211H192M89 241Q136 222 186 243M137 157C101 181 105 244 137 269M137 157C169 182 169 243 137 269" fill="none" stroke="#60e9f1" stroke-width="3.8"/>
+          </g>
+          <circle cx="137" cy="214" r="56" fill="none" stroke="#56ebfa" stroke-width="4.6"/>
+          <path d="M86 194Q95 170 121 161" fill="none" stroke="#b5fff9" stroke-width="3.5"/>
+          <path d="M151 267Q162 264 170 258" fill="none" stroke="#09afda" stroke-width="3"/>
+        </g>
+        <path d="M223 269H251M258 269H272" fill="none" stroke="#36778b" stroke-width="2.6"/>
+      </g>
+      <path d="M47 159V211M48 220V232" fill="none" stroke="#ccfff8" stroke-width="2.5"/>
+    </g>
+    <!-- Offset sidewall, cast contact shadow, planar amber face and glassy bevel. -->
+    <use xlink:href="#arrow" transform="translate(1 10)" fill="url(#arrowDepth)" stroke="#111b25" stroke-width="8"/>
+    <path d="M198 249L205 248 284 162 288 164 208 253Q202 259 198 259Z" fill="#a54e1d"/>
+    <use xlink:href="#arrow" fill="url(#gold)" stroke="#20232b" stroke-width="7"/>
+    <g clip-path="url(#clipArrow)">
+      <path d="M156 211L239 122 248 127 172 216 190 237 184 242 159 226Z" fill="#ffe875"/>
+      <path d="M200 245L282 150 291 152 304 166 320 178 331 87 344 62 339 144 330 184 316 194 283 161 205 254Z" fill="#f3921c"/>
+      <path d="M205 92L329 57 335 62 320 73 216 99 228 113 211 109Z" fill="#fff0a1"/>
+      <path d="M320 75L332 64 320 160 315 171Z" fill="#ffd959"/>
+      <path d="M243 126L251 126 171 217 166 215Z" fill="#fff8b7"/>
+      <path d="M184 233L195 242 217 220" fill="none" stroke="#ffd86a" stroke-width="3"/>
+    </g>
+    <path d="M224 94L269 82M276 80L284 78" fill="none" stroke="#fff8c7" stroke-width="3.8"/>
+    <path d="M300 75L324 69L321 89" fill="none" stroke="#fff6b5" stroke-width="4.2"/>
+  </g>
+</svg>
